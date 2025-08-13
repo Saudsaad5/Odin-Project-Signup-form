@@ -1,0 +1,129 @@
+:root {
+  --primary-color: #e0a0ee;    
+  --primary-hover: #cb8fd9;
+  --text-color: #2e1a2f;       
+  --label-color: #5a4d59;     
+  --input-bg: #faf4fc;         
+  --card-bg: rgba(255,255,255,0.9);
+  --shadow: 0 10px 24px rgba(0,0,0,0.15);
+  --radius: 12px;
+  --bg-photo: url("ChatGPT Image May 4, 2025, 07_45_46 PM - Copy.png");
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text-color);
+  background: var(--bg-photo) no-repeat center center fixed;
+  background-size: cover;
+}
+
+#formFrame {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  background: rgba(0,0,0,0.3); 
+}
+
+#form {
+  position: relative;
+  background: var(--card-bg);
+  padding: 2rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  max-width: 480px;
+  width: 100%;
+}
+
+#form::before {
+  content: "";
+  display: block;
+  height: 80px;
+  margin: 0 auto 1.5rem;
+}
+
+#form form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(200px, 1fr));
+  gap: 1rem 1.5rem;
+}
+
+#form label {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--label-color);
+  margin-bottom: 0.3rem;
+}
+
+#form input {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #d8cce1;
+  border-radius: 6px;
+  background-color: var(--input-bg);
+  font-size: 1rem;
+  color: var(--text-color);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#form input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(224,160,238,0.3);
+}
+
+input:invalid {
+  border-color: #e38da0;
+}
+
+#createBtn {
+  grid-column: 1 / -1;
+  margin-top: 1.5rem;
+  width: 100%;
+  padding: 0.85rem 1.2rem;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+#createBtn:hover,
+#createBtn:focus {
+  background-color: var(--primary-hover);
+}
+
+#form > p {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+#form > p a {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+#form > p a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  #form form {
+    grid-template-columns: 1fr;
+  }
+  #form::before {
+    height: 60px;
+  }
+}
